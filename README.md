@@ -1,12 +1,12 @@
 # What Would Lee Kuan Yew Do? — Archival RAG Persona Chatbot
 
-[![Live Demo on Streamlit Community Cloud](https://img.shields.io/badge/Live_Demo-Streamlit_Community_Cloud-10A879?style=flat-square&logo=streamlit&logoColor=white)](YOUR_STREAMLIT_DEMO_URL)
+[![Live Demo on Streamlit Community Cloud](https://img.shields.io/badge/Live_Demo-Streamlit_Community_Cloud-10A879?style=flat-square&logo=streamlit&logoColor=white)]([Live Demo on Streamlit Community Cloud](https://chatbot-lky-persona.streamlit.app/))
 ![Python](https://img.shields.io/badge/Python-3.10%2B-303B39?style=flat-square&logo=python&logoColor=white)
 ![LLM](https://img.shields.io/badge/LLM-gemini--3.5--flash--lite-303B39?style=flat-square)
 ![Vector Store](https://img.shields.io/badge/Vector_Store-FAISS-303B39?style=flat-square)
 ![Hybrid Eval](https://img.shields.io/badge/Hybrid_Eval-4.94%20%2F%205.00-10A879?style=flat-square)
 
-**[Live Demo on Streamlit Community Cloud](YOUR_STREAMLIT_DEMO_URL)**
+**[Live Demo on Streamlit Community Cloud](https://chatbot-lky-persona.streamlit.app/)**
 
 **What Would Lee Kuan Yew Do?** is a Retrieval-Augmented Generation (RAG) persona system grounded in 22 archival speeches and international press interviews delivered by Singapore's founding Prime Minister between 1963 and 2000. It answers questions across geopolitics, statecraft, economic policy, social cohesion, and out-of-era modern dilemmas in Lee Kuan Yew's direct, unsentimental first-person analytical voice while surfacing semantically verified source transcripts. Built as an end-to-end engineering submission covering corpus curation, speaker-aware chunking, dense retrieval with distance thresholding, persona prompt engineering, and automated hybrid evaluation.
 
