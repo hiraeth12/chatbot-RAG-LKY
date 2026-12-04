@@ -1,6 +1,6 @@
 # What Would Lee Kuan Yew Do? — Archival RAG Persona Chatbot
 
-[![Live Demo on Streamlit Community Cloud](https://img.shields.io/badge/Live_Demo-Streamlit_Community_Cloud-10A879?style=flat-square&logo=streamlit&logoColor=white)]([Live Demo on Streamlit Community Cloud](https://chatbot-lky-persona.streamlit.app/))
+![Live Demo on Streamlit Community Cloud](https://img.shields.io/badge/Live_Demo-Streamlit_Community_Cloud-10A879?style=flat-square&logo=streamlit&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-303B39?style=flat-square&logo=python&logoColor=white)
 ![LLM](https://img.shields.io/badge/LLM-gemini--3.5--flash--lite-303B39?style=flat-square)
 ![Vector Store](https://img.shields.io/badge/Vector_Store-FAISS-303B39?style=flat-square)
