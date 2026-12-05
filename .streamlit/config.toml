@@ -1,0 +1,28 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#10A879"
+backgroundColor = "#F3F4F4"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#303B39"
+borderColor = "#D8DCDC"
+showWidgetBorder = true
+showSidebarBorder = false
+baseRadius = "0.25rem"
+buttonRadius = "0.25rem"
+font = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap, sans-serif"
+headingFont = "'Newsreader':https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap, Georgia, serif"
+codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap, monospace"
+
+[theme.sidebar]
+backgroundColor = "#303B39"
+secondaryBackgroundColor = "#26302E"
+textColor = "#F3F4F4"
+primaryColor = "#10A879"
+borderColor = "#455350"
+codeBackgroundColor = "#242D2B"
+codeTextColor = "#F3F4F4"
+baseRadius = "0.25rem"
+buttonRadius = "0.25rem"
