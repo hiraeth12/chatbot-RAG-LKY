@@ -1,0 +1,494 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
+
+:root {
+    --bg-cool-gray: #F3F4F4;
+    --ink-charcoal: #303B39;
+    --accent-emerald: #10A879;
+    --surface-white: #FFFFFF;
+    --rule-hairline: #D8DCDC;
+    --sidebar-muted: #B6C2BF;
+    --sidebar-rule: #44524F;
+    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', Consolas, monospace;
+}
+
+#MainMenu, footer {
+    visibility: hidden;
+}
+
+/* App Canvas — 60% Cool Gray (#F3F4F4) */
+[data-testid="stAppViewContainer"] {
+    background-color: var(--bg-cool-gray);
+    color: var(--ink-charcoal);
+    font-family: var(--font-sans);
+}
+
+[data-testid="stHeader"] {
+    background-color: rgba(243, 244, 244, 0.92);
+    border-bottom: none;
+}
+
+.block-container,
+[data-testid="stMainBlockContainer"] {
+    max-width: 780px;
+    padding-top: 2.2rem;
+    padding-bottom: 4.5rem;
+}
+
+/* Sidebar — 30% Charcoal Green (#303B39) Archival Dossier */
+[data-testid="stSidebar"] {
+    background-color: var(--ink-charcoal);
+    border-right: 1px solid #242D2B;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding-top: 1.5rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button,
+[data-testid="stExpandSidebarButton"] button {
+    border-radius: 3px;
+}
+
+.dossier-stamp {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-emerald);
+    margin-bottom: 0.45rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.dossier-stamp::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent-emerald);
+}
+
+.dossier-title {
+    font-family: var(--font-serif);
+    font-size: 1.42rem;
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    color: #F3F4F4;
+    margin: 0 0 0.55rem 0;
+}
+
+.dossier-summary {
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--sidebar-muted);
+    margin: 0;
+}
+
+.dossier-divider {
+    border: 0;
+    border-top: 1px solid var(--sidebar-rule);
+    margin: 1.1rem 0;
+}
+
+.dossier-section-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sidebar-muted);
+    margin: 0 0 0.6rem 0;
+}
+
+.dossier-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    margin: 0;
+}
+
+.dossier-spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-bottom: 0.38rem;
+    border-bottom: 1px solid rgba(243, 244, 244, 0.08);
+    font-size: 0.78rem;
+}
+
+.dossier-spec-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.dossier-spec-key {
+    font-family: var(--font-sans);
+    color: var(--sidebar-muted);
+}
+
+.dossier-spec-val {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #F3F4F4;
+    text-align: right;
+}
+
+.dossier-spec-val.accent {
+    color: var(--accent-emerald);
+    font-weight: 500;
+}
+
+.dossier-note {
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--sidebar-muted);
+    margin: 0.25rem 0 0 0;
+}
+
+/* Sidebar Toggle & Clear Action */
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #F3F4F4;
+}
+
+[data-testid="stSidebar"] [data-testid="stButton"] > button {
+    background-color: rgba(243, 244, 244, 0.04);
+    border: 1px solid var(--sidebar-rule);
+    border-radius: 3px;
+    color: #F3F4F4;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.52rem 0.85rem;
+    justify-content: center;
+    text-align: center;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+[data-testid="stSidebar"] [data-testid="stButton"] > button:hover {
+    border-color: var(--accent-emerald);
+    background-color: rgba(16, 168, 121, 0.1);
+    color: #FFFFFF;
+}
+
+/* Editorial Masthead with Thin Double-Rule Border in Charcoal Green */
+.lky-masthead {
+    border-top: 2px solid var(--ink-charcoal);
+    border-bottom: 1.5px solid var(--ink-charcoal);
+    padding: 1.1rem 0 1.2rem 0;
+    margin-bottom: 2.15rem;
+    position: relative;
+}
+
+.lky-masthead::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    border-bottom: 1px solid var(--ink-charcoal);
+}
+
+.lky-masthead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-charcoal);
+    opacity: 0.82;
+    margin-bottom: 0.75rem;
+}
+
+.lky-meta-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+}
+
+.lky-meta-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent-emerald);
+    display: inline-block;
+}
+
+.lky-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.95rem, 3.8vw, 2.55rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--ink-charcoal);
+    margin: 0 0 0.5rem 0;
+}
+
+.lky-subtitle {
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: #4A5855;
+    margin: 0;
+    max-width: 62ch;
+}
+
+/* Empty State — 2x2 Editorial Inquiry Folio */
+.lky-folio-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #52615E;
+    margin: 0 0 0.8rem 0;
+}
+
+.st-key-editorial_prompts [data-testid="stHorizontalBlock"] {
+    gap: 0.85rem;
+}
+
+.st-key-editorial_prompts [data-testid="stButton"] {
+    margin-bottom: 0.15rem;
+}
+
+.st-key-editorial_prompts [data-testid="stButton"] > button {
+    background-color: var(--surface-white);
+    border: 1px solid var(--rule-hairline);
+    border-radius: 3px;
+    color: var(--ink-charcoal);
+    text-align: left;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 1.05rem 1.15rem;
+    min-height: 5.5rem;
+    box-shadow: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.st-key-editorial_prompts [data-testid="stButton"] > button p {
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    line-height: 1.45;
+    font-weight: 400;
+    color: var(--ink-charcoal);
+    text-align: left;
+    margin: 0;
+}
+
+.st-key-editorial_prompts [data-testid="stButton"] > button:hover,
+.st-key-editorial_prompts [data-testid="stButton"] > button:focus-visible {
+    background-color: var(--surface-white);
+    border-color: var(--accent-emerald);
+    color: var(--ink-charcoal);
+    box-shadow: inset 3px 0 0 var(--accent-emerald);
+}
+
+/* Chat Messages — Stable [data-testid="stChatMessage"] Hierarchy */
+[data-testid="stChatMessage"] {
+    border-radius: 3px;
+    gap: 0.95rem;
+    align-items: flex-start;
+}
+
+[data-testid="stChatMessage"] [data-testid="stChatMessageAvatarImage"] {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 2px;
+    margin-top: 0.12rem;
+    flex-shrink: 0;
+}
+
+/* User Inquiry: Clean & Understated */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageContent"][aria-label="Chat message from user"]) {
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--rule-hairline);
+    padding: 0.95rem 1.15rem;
+    margin-bottom: 0.95rem;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageContent"][aria-label="Chat message from user"]) [data-testid="stMarkdownContainer"] p {
+    font-family: var(--font-sans);
+    font-size: 0.97rem;
+    line-height: 1.6;
+    color: var(--ink-charcoal);
+}
+
+/* Lee Kuan Yew Response: Crisp White Surface + Emerald Left Accent Bar */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageContent"][aria-label="Chat message from assistant"]) {
+    background-color: var(--surface-white);
+    border: 1px solid var(--rule-hairline);
+    border-left: 3px solid var(--accent-emerald);
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.35rem;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageContent"][aria-label="Chat message from assistant"]) [data-testid="stMarkdownContainer"] p,
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageContent"][aria-label="Chat message from assistant"]) [data-testid="stMarkdownContainer"] li {
+    font-family: var(--font-serif);
+    font-size: 1.07rem;
+    line-height: 1.72;
+    color: var(--ink-charcoal);
+}
+
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageContent"][aria-label="Chat message from assistant"]) [data-testid="stMarkdownContainer"] blockquote {
+    border-left: 2px solid var(--ink-charcoal);
+    padding-left: 1rem;
+    color: #44524F;
+    font-style: italic;
+}
+
+.lky-msg-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #5A6865;
+    margin: 0 0 0.35rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.lky-msg-label.assistant {
+    color: var(--ink-charcoal);
+}
+
+.lky-msg-label.assistant::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    background-color: var(--accent-emerald);
+    display: inline-block;
+}
+
+/* Grounded Archival Sources Expander & Monospace Citation Pills */
+[data-testid="stChatMessage"] [data-testid="stExpander"] {
+    border: none;
+    border-top: 1px solid var(--rule-hairline);
+    border-radius: 0;
+    background-color: transparent;
+    margin-top: 0.65rem;
+    box-shadow: none;
+}
+
+[data-testid="stChatMessage"] [data-testid="stExpander"] details {
+    border: none;
+}
+
+[data-testid="stChatMessage"] [data-testid="stExpander"] summary {
+    padding: 0.55rem 0 0.25rem 0;
+    color: #4D5B58;
+}
+
+[data-testid="stChatMessage"] [data-testid="stExpander"] summary:hover {
+    color: var(--accent-emerald);
+}
+
+[data-testid="stChatMessage"] [data-testid="stExpander"] summary p {
+    font-family: var(--font-mono) !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: inherit !important;
+    line-height: 1.3 !important;
+}
+
+[data-testid="stChatMessage"] [data-testid="stExpanderDetails"] {
+    padding: 0.35rem 0 0.1rem 0;
+}
+
+.lky-source-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+}
+
+.lky-source-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    line-height: 1.3;
+    color: var(--ink-charcoal);
+    background-color: var(--bg-cool-gray);
+    border: 1px solid var(--rule-hairline);
+    border-left: 2px solid var(--accent-emerald);
+    border-radius: 2px;
+    padding: 0.28rem 0.58rem;
+}
+
+/* Bottom Dock & Chat Input — Crisp White Surface & Clean Borders */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div {
+    background-color: var(--bg-cool-gray);
+}
+
+[data-testid="stBottomBlockContainer"] {
+    max-width: 780px;
+    padding-top: 0.5rem;
+    padding-bottom: 1.35rem;
+}
+
+[data-testid="stChatInput"] {
+    background-color: var(--surface-white);
+    border: 1px solid var(--rule-hairline);
+    border-radius: 3px;
+    box-shadow: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-testid="stChatInput"]:focus-within {
+    border-color: var(--accent-emerald);
+    box-shadow: 0 0 0 1px var(--accent-emerald);
+}
+
+[data-testid="stChatInput"] textarea {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--ink-charcoal);
+}
+
+[data-testid="stChatInputSubmitButton"] {
+    color: var(--ink-charcoal);
+}
+
+[data-testid="stChatInputSubmitButton"]:hover:not(:disabled) {
+    color: var(--accent-emerald);
+}
+
+@media (max-width: 640px) {
+    .block-container,
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 1.4rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .lky-masthead-meta {
+        font-size: 0.66rem;
+    }
+
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageContent"][aria-label="Chat message from assistant"]),
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageContent"][aria-label="Chat message from user"]) {
+        padding: 0.95rem 1rem;
+    }
+}

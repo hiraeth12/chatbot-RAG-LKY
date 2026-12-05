@@ -45,7 +45,7 @@ flowchart LR
 | **Embeddings** | `BAAI/bge-small-en-v1.5` | `HuggingFaceEmbeddings` on CPU with L2 normalization (`normalize_embeddings=True`) |
 | **Vector Store** | `FAISS` (`faiss-cpu`) | Local flat index persisted in `faiss_lky_index/` (`index.faiss`, `index.pkl`), cached via `@st.cache_resource` |
 | **Orchestration** | `LangChain Core` (LCEL) | Composable `ChatPromptTemplate \| llm` pipeline with structured source metadata injection |
-| **Frontend & Theme** | `Streamlit` | Bespoke editorial archive UI (`.streamlit/config.toml` + scoped `data-testid` CSS, SVG monograms, zero emojis) |
+| **Frontend & Theme** | `Streamlit` | Bespoke editorial archive UI (`.streamlit/config.toml`, `assets/styles.css`, modular `ui/` components, SVG monograms, zero emojis) |
 | **Evaluation** | `embedding.ipynb` | Hybrid LLM-as-a-Judge (`1–5` JSON rubric) + deterministic substring cliché scanner |
 
 ### Data & Chunking Strategy
@@ -59,11 +59,11 @@ The cleaned corpus in `data/cleaned/` contains **22 primary-source Markdown tran
 2. **Speeches (10 documents → 98 chunks):**
    - Segmented via `chunk_by_words()` using a `250`-word window with a `40`-word overlap so multi-sentence historical arguments remain intact across chunk boundaries.
 
-At query time, [`app.py`](app.py) runs `vectorstore.similarity_search_with_score(question, k=4)`, formats all 4 retrieved passages with `[Source: {source_file} | Type: {source_type}]` headers for generation, and filters displayed source citations to chunks satisfying `score < 1.15`.
+At query time, [`core/rag.py`](core/rag.py) runs `vectorstore.similarity_search_with_score(question, k=4)`, formats all 4 retrieved passages with `[Source: {source_file} | Type: {source_type}]` headers for generation, and filters displayed source citations to chunks satisfying `score < 1.15`.
 
 ### Persona & Prompt Engineering
 
-The `SYSTEM_PROMPT` in [`app.py`](app.py) constrains generation along four axes:
+The `SYSTEM_PROMPT` in [`config/prompts.py`](config/prompts.py) constrains generation along four axes:
 
 - **Strict First-Person Voice:** Forces responses in `"I"`, `"we"`, and `"in Singapore"` with pragmatic, blunt, unsentimental analytical reasoning backed by concrete historical analogies.
 - **Hard Negative Constraints:** Explicitly forbids assistant filler clichés (`"That's a great question!"`, `"As an AI..."`, `"It's important to note..."`, `"In conclusion..."`) and prohibits breaking character under adversarial prompting.
@@ -152,6 +152,19 @@ Verbatim outputs and retrieved sources recorded in [`eval/eval_results.json`](ev
 lky-chatbot/
 ├── .streamlit/
 │   └── config.toml            # Editorial 60-30-10 theme, Google Fonts, and sidebar dossier colors
+├── assets/
+│   └── styles.css             # Scoped editorial archive CSS styles
+├── config/
+│   ├── __init__.py
+│   ├── prompts.py             # SYSTEM_PROMPT persona and grounding instructions
+│   └── settings.py            # Model names, FAISS index path, distance threshold, and starter prompts
+├── core/
+│   ├── __init__.py
+│   └── rag.py                 # API key initialization, cached RAG loader, extract_text(), and ask_lky()
+├── ui/
+│   ├── __init__.py
+│   ├── assets.py              # Bespoke typographic SVG favicon and chat avatars
+│   └── components.py          # CSS injection, dossier sidebar, masthead, starter prompts, and chat renderers
 ├── data/
 │   ├── cleaned/
 │   │   ├── interview/         # 12 cleaned press interview transcripts (1967–2000)
@@ -164,7 +177,7 @@ lky-chatbot/
 ├── faiss_lky_index/
 │   ├── index.faiss            # Precomputed BAAI/bge-small-en-v1.5 vector index (416 chunks)
 │   └── index.pkl              # Serialized LangChain document store and metadata
-├── app.py                     # Streamlit RAG application, persona prompt, and editorial UI
+├── app.py                     # Main Streamlit entry point (session state & flow orchestration)
 ├── chunk.py                   # Speaker-aware Q&A interview & sliding-window speech chunker
 ├── embedding.ipynb            # Indexing workflow, interactive test drive, and Hybrid Eval pipeline
 ├── lky_dataset.json           # 416 structured chunks with source_file, source_type, and speaker metadata
@@ -222,7 +235,7 @@ streamlit run app.py
 
 1. Push this repository to GitHub (ensuring `.env` remains excluded via `.gitignore` and `faiss_lky_index/` is committed).
 2. In [Streamlit Community Cloud](https://share.streamlit.io/), create a new app pointing to `app.py`.
-3. Open **App Settings → Secrets** and add your API key in TOML format (`app.py` automatically falls back to `st.secrets["GOOGLE_API_KEY"]`):
+3. Open **App Settings → Secrets** and add your API key in TOML format (`core/rag.py` automatically falls back to `st.secrets["GOOGLE_API_KEY"]`):
    ```toml
    GOOGLE_API_KEY = "your_google_api_key_here"
    ```
